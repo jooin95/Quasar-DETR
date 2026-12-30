@@ -1,0 +1,17 @@
+Quasar-DETR
+Copyright 2026 The Quasar-DETR Authors
+
+This product is derived from Dome-DETR (https://github.com/RicePasteM/Dome-DETR), licensed under the
+Apache License, Version 2.0, which builds on D-FINE (https://github.com/Peterande/D-FINE) and
+RT-DETR (https://github.com/lyuwenyu/RT-DETR), also licensed under the Apache License, Version 2.0.
+
+Changes relative to Dome-DETR:
+- s4R-G, a scene-adaptive residual branch on the stride-4 fused feature (s4rg_patch.py)
+- static query budget (SQB): fixed top-K query selection with a learned overlap decay in place of PAQI
+  (enabled with DOME_DQR=on DOME_DQR_K=1046)
+- MWAS realized as a mask over all windows (src/zoo/dome/mwas_a1.py)
+- bf16 training-precision patch (prec_patch.py) and inference-time removal of the density machinery
+  (combo_defe_patch.py, defe_off.py, defe_skip.py)
+- fixes to the image-index merge of the distributed COCO evaluators
+- launchers, single-process evaluators, compute and latency scripts, trainval merge script
+- dataset paths in the configurations
