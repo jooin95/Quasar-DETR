@@ -8,15 +8,15 @@ Chungbuk National University · University of Manitoba
 Quasar-DETR is built on [Dome-DETR](https://github.com/RicePasteM/Dome-DETR)-S. It keeps the HGNetv2-B0 backbone, the hybrid encoder,
 the three-layer D-FINE decoder and the density machinery (DeFE, MWAS), and changes two parts:
 
-- **s4R-G** (`s4rg_patch.py`): a zero-initialized residual branch on the stride-4 fused feature. Its hidden channels are modulated by a
+- **s4R-G** (`quasar_code/s4rg_patch.py`): a zero-initialized residual branch on the stride-4 fused feature. Its hidden channels are modulated by a
   global vector of the stride-32 memory, so every stride-4 position receives scene context at linear cost
   (+156,544 parameters, +4.26 GMACs).
 - **Static query budget (SQB)**, in place of PAQI: a fixed top-K of the encoder's candidates with a learned overlap decay
   (K = 1,046 from a pool of 1,500 on AI-TOD-v2; K = min(1,046, 500) = 500 with Dome-DETR's VisDrone configuration). Every image gets the
   same (B, K) query tensor, so inference runs in batches.
 
-All models in this repository, the baseline included, realize MWAS as a mask over all windows (`src/zoo/dome/mwas_a1.py`), which is
-evaluation-equivalent to the released gather.
+All models in this repository, the baseline included, realize MWAS as a mask over all windows (`quasar_code/src/zoo/dome/mwas_a1.py`),
+which is evaluation-equivalent to the released gather.
 
 ## Results
 
@@ -38,7 +38,10 @@ Parameters at inference: 13,168,812 (baseline) and 13,325,356 (Quasar-DETR).
 
 ## Installation
 
+The code is in `quasar_code/`. Run every command below from that folder; all paths in this README are relative to it.
+
 ```bash
+cd quasar_code
 pip install -r requirements.txt
 ```
 
